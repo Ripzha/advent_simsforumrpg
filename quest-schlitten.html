@@ -2249,10 +2249,12 @@
   canvas.addEventListener('pointerup', sprungEnde);
   canvas.addEventListener('pointercancel', sprungEnde);
   document.addEventListener('keydown', (e) => {
+    // Beim Tippen im Namensfeld gehört die Tastatur dem Feld, nicht dem Spiel.
+    // Sonst verschluckt die Ducken-Taste jedes S und die Sprungtaste jedes Leerzeichen.
+    if (document.activeElement === document.getElementById('name-input')) return;
     if (e.code === 'Space' && !e.repeat) {
-      // Schnell-Restart im Endscreen (nicht wenn man gerade den Namen tippt)
-      if (!laufend && !document.getElementById('screen-ende').classList.contains('hidden')
-          && document.activeElement !== document.getElementById('name-input')) {
+      // Schnell-Restart im Endscreen
+      if (!laufend && !document.getElementById('screen-ende').classList.contains('hidden')) {
         e.preventDefault(); starte(); return;
       }
       e.preventDefault(); sprungStart();
