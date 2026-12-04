@@ -214,7 +214,16 @@
   /* Faden, an dem die Flocke hängt */
   .ak-flocken-karte::before { content: ""; position: absolute; left: 50%; top: -14px; width: 1px; height: 16px; background: rgba(244, 234, 208, 0.3); }
   .ak-flocken-karte canvas { display: block; width: 100%; max-width: 96px; margin: 0 auto; filter: drop-shadow(0 0 6px rgba(184, 216, 240, 0.35)); }
-  .ak-flocken-karte .fname { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(var(--nrot, -4deg)); font-family: "Caveat", cursive; font-size: 17px; font-weight: 600; color: #2a3a5c; text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 6px rgba(255, 255, 255, 0.7); pointer-events: none; max-width: 92%; overflow: hidden; white-space: nowrap; }
+  /* Namen auf den Flocken: Rot auf weisser Kontur. Die Kontur ist nötig, weil
+     der Name teils über ausgeschnittenes Papier läuft — dort kommt der dunkle
+     Nachthimmel durch und ein blosser weisser Schein reicht nicht. */
+  .ak-flocken-karte .fname { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(var(--nrot, -4deg)); font-family: "Caveat", cursive; font-size: 18px; font-weight: 600; color: #c0272d;
+    text-shadow:
+      -1.5px -1.5px 0 rgba(255, 255, 255, 0.95), 0 -1.5px 0 rgba(255, 255, 255, 0.95), 1.5px -1.5px 0 rgba(255, 255, 255, 0.95),
+      -1.5px 0 0 rgba(255, 255, 255, 0.95), 1.5px 0 0 rgba(255, 255, 255, 0.95),
+      -1.5px 1.5px 0 rgba(255, 255, 255, 0.95), 0 1.5px 0 rgba(255, 255, 255, 0.95), 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+      0 0 6px rgba(255, 255, 255, 0.85), 0 0 10px rgba(255, 255, 255, 0.55);
+    pointer-events: none; max-width: 92%; overflow: hidden; white-space: nowrap; }
   .ak-flocken-status { position: relative; z-index: 1; text-align: center; color: var(--himmel-text); font-size: 13px; padding: 18px 6px; }
   .ak-lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(4, 9, 20, 0.94); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; visibility: hidden; transition: opacity 0.28s ease, visibility 0.28s ease; cursor: zoom-out; }
   .ak-lightbox.offen { opacity: 1; visibility: visible; }
