@@ -103,6 +103,13 @@
 
   /* ---------- Kerzenreihe aus dem Kalender lesen ---------- */
   // Der Kalender merkt sich die pünktlich geöffneten Türchen im selben Browser.
+  // Kleine Pruefsumme, damit man den Stand nicht einfach in die Adresse tippt.
+  function urkundeToken(n, jahr) {
+    const s = 'kerzenreihe' + n + '-' + jahr + '-simsforumrpg';
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36);
+  }
   function puenktlichZaehlen() {
     let bestes = 0, jahr = new Date().getFullYear();
     try {
@@ -119,19 +126,26 @@
   }
 
   const stand = puenktlichZaehlen();
-  const testModus = new URLSearchParams(location.search).get('test') === '1';
-  const JAHR = stand.jahr;
+  const parameter = new URLSearchParams(location.search);
+  const testModus = parameter.get('test') === '1';
+  // Der Kalender haengt den Stand an den Link. Das brauchen wir, wenn diese
+  // Seite den Speicher des Kalenders nicht sieht, etwa weil der Kalender als
+  // Rahmen im Forum steht und der Browser den Speicher getrennt haelt.
+  const gemeldet = Math.max(0, Math.min(24, Number(parameter.get('p')) || 0));
+  const ausLink = urkundeToken(gemeldet, Number(parameter.get('j')) || 0) === parameter.get('t') ? gemeldet : 0;
+  const anzahl = Math.max(stand.anzahl, ausLink);
+  const JAHR = Number(parameter.get('j')) || stand.jahr;
 
-  if (stand.anzahl >= 24 || testModus) {
+  if (anzahl >= 24 || testModus) {
     document.getElementById('eingabe').style.display = 'block';
   } else {
     const g = document.getElementById('gesperrt');
     g.classList.add('an');
-    document.getElementById('zaehler').textContent = stand.anzahl;
+    document.getElementById('zaehler').textContent = anzahl;
     const reihe = document.getElementById('kerzen');
     for (let i = 0; i < 24; i++) {
       const k = document.createElement('span');
-      k.className = 'kerze' + (i < stand.anzahl ? ' an' : '');
+      k.className = 'kerze' + (i < anzahl ? ' an' : '');
       reihe.appendChild(k);
     }
   }

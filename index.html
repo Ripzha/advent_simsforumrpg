@@ -1346,14 +1346,28 @@
     modal.setAttribute('aria-hidden', 'false');
     document.getElementById('ak-modal-close').focus();
   }
+  // Kleine Pruefsumme, damit man den Stand nicht einfach in die Adresse tippt.
+  function urkundeToken(n, jahr) {
+    const s = 'kerzenreihe' + n + '-' + jahr + '-simsforumrpg';
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36);
+  }
   function belohnungHtml() {
     const txt = globalConfig.streak_belohnung_text || 'Du hast alle 24 Türchen am jeweiligen Tag geöffnet — die volle Kerzenreihe. Danke, dass du jeden Tag dabei warst.';
     const link = globalConfig.streak_belohnung_link;
     const esc = String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    return link ? `${esc} <a href="${String(link).replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Zu deiner Belohnung →</a>` : esc;
+    if (!link) return esc;
+    // Den Stand im Link mitgeben. Steht der Kalender als Rahmen im Forum,
+    // sieht die Urkundenseite in einem neuen Tab den Speicher des Kalenders
+    // nicht — der Browser trennt den Speicher nach Hauptseite.
+    const anzahl = globalPuenktlich ? globalPuenktlich.size : 0;
+    const jahr = globalJahr || new Date().getFullYear();
+    const trenner = String(link).includes('?') ? '&' : '?';
+    const ziel = String(link) + trenner + 'p=' + anzahl + '&j=' + jahr + '&t=' + urkundeToken(anzahl, jahr);
+    return `${esc} <a href="${ziel.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Zu deiner Belohnung →</a>`;
   }
   function closeModal() {
-    const warTag = modalState.tag;
     const modal = document.getElementById('ak-modal');
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden', 'true');
@@ -1362,10 +1376,18 @@
     if (vBox) vBox.innerHTML = '';
     const vRahmen = document.getElementById('ak-modal-video-rahmen');
     if (vRahmen) vRahmen.style.display = 'none';
-    // Volle Kerzenreihe: die Belohnung kommt erst jetzt, nach dem Finale
-    if (warTag === 24 && globalPuenktlich && globalPuenktlich.size >= 24) {
-      setTimeout(zeigeBelohnung, 420);
-    }
+    // Volle Kerzenreihe: die Belohnung kommt, sobald alles beisammen ist.
+    // Vorher hing sie daran, dass Türchen 24 als letztes geschlossen wird.
+    // Im gemischten Raster klickt aber kaum jemand genau in dieser Reihenfolge.
+    pruefeBelohnung();
+  }
+  let belohnungGezeigt = false;
+  function pruefeBelohnung() {
+    if (belohnungGezeigt) return;
+    if (!globalOpened || !globalPuenktlich) return;
+    if (globalPuenktlich.size < 24 || !globalOpened.has(24)) return;
+    belohnungGezeigt = true;
+    setTimeout(zeigeBelohnung, 420);
   }
   function zeigeBelohnung() {
     const m = document.getElementById('ak-geheim-modal');
