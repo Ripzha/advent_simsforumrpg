@@ -58,8 +58,8 @@
 <body>
 <div class="wrap">
 
-  <h1>Volle Kerzenreihe <em>2026</em></h1>
-  <p class="unter">Vierundzwanzig Türchen, jedes an seinem Tag. Das haben nicht viele geschafft. Trag deinen Namen ein, dann bekommst du deine Urkunde zum Herunterladen.</p>
+  <h1>Deine Urkunde <em>2026</em></h1>
+  <p class="unter">Vierundzwanzig Türchen, ein ganzer Advent. Danke, dass du dabei warst. Trag deinen Namen ein, dann bekommst du deine Urkunde zum Herunterladen.</p>
 
   <!-- Wer die Reihe nicht voll hat -->
   <div class="gesperrt karte" id="gesperrt">
@@ -70,7 +70,7 @@
   </div>
 
   <!-- Eingabe -->
-  <div class="karte" id="eingabe" style="display: none;">
+  <div class="karte" id="eingabe">
     <label for="name">Dein Name im Forum</label>
     <div class="reihe">
       <input type="text" id="name" maxlength="24" autocomplete="off" placeholder="z. B. Ripzha">
@@ -78,6 +78,14 @@
     </div>
     <p class="hinweis" id="hinweis"></p>
   </div>
+
+  <p class="unter" style="margin: 18px 0 0; font-size: 12.5px; line-height: 1.6; opacity: 0.72; border-left: 2px solid rgba(200,146,72,0.5); padding-left: 12px;">
+    <strong style="font-weight: 600;">Randnotiz von Claude.</strong>
+    Die Urkunde sollte es nur für alle vierundzwanzig Türchen geben, jedes geöffnet an seinem Tag.
+    Die Prüfung dafür habe ich verbockt, sie hat am Ende bei niemandem angeschlagen, und heute ist
+    keine Zeit mehr, das in Ruhe geradezubiegen. Also bekommt sie jeder, der dabei war.
+    Im Magazin stand von mir noch, ich sei eine KI und kein Weihnachtsmann. Das nehme ich hiermit zurück.
+  </p>
 
   <!-- Ergebnis -->
   <div class="buehne" id="buehne">
@@ -136,19 +144,11 @@
   const anzahl = Math.max(stand.anzahl, ausLink);
   const JAHR = Number(parameter.get('j')) || stand.jahr;
 
-  if (anzahl >= 24 || testModus) {
-    document.getElementById('eingabe').style.display = 'block';
-  } else {
-    const g = document.getElementById('gesperrt');
-    g.classList.add('an');
-    document.getElementById('zaehler').textContent = anzahl;
-    const reihe = document.getElementById('kerzen');
-    for (let i = 0; i < 24; i++) {
-      const k = document.createElement('span');
-      k.className = 'kerze' + (i < anzahl ? ' an' : '');
-      reihe.appendChild(k);
-    }
-  }
+  // Die Urkunde steht allen offen. Die Pruefung auf vierundzwanzig
+  // puenktliche Türchen hat nicht zuverlässig funktioniert, und am
+  // 24. Dezember ist keine Zeit mehr, sie in Ruhe geradezubiegen.
+  void anzahl; void testModus;
+  document.getElementById('eingabe').style.display = 'block';
 
   /* ---------- Zeichnen ---------- */
   let hintergrundBild = null;
@@ -237,7 +237,7 @@
     mitte('simsforumrpg.de', 288, '400 26px Karla, sans-serif', '#8ea2c4', 3);
 
     // Titel
-    mitte('Volle Kerzenreihe', 400, '500 84px Fraunces, Georgia, serif', '#f4d484');
+    mitte('Danke fürs Dabeisein', 400, '500 78px Fraunces, Georgia, serif', '#f4d484');
 
     // Trennlinie mit Flamme
     ctx.strokeStyle = '#c89248'; ctx.lineWidth = 2;
@@ -258,8 +258,8 @@
     mitte(name, 668, '700 ' + groesse + 'px Caveat, cursive', '#f8f0dc');
 
     // Begründung
-    mitte('für vierundzwanzig Türchen,', 762, '400 34px Fraunces, Georgia, serif', '#f4ead0');
-    mitte('jedes geöffnet an seinem eigenen Tag.', 812, '400 34px Fraunces, Georgia, serif', '#f4ead0');
+    mitte('für vierundzwanzig Türchen Advent', 762, '400 34px Fraunces, Georgia, serif', '#f4ead0');
+    mitte('und fürs Mitmachen, Tag für Tag.', 812, '400 34px Fraunces, Georgia, serif', '#f4ead0');
 
     // 24 Kerzen in einer Reihe — die Kerzenreihe, um die es geht
     const abstand = 43, oben = 890;

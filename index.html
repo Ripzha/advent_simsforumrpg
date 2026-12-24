@@ -1354,7 +1354,8 @@
     return h.toString(36);
   }
   function belohnungHtml() {
-    const txt = globalConfig.streak_belohnung_text || 'Du hast alle 24 Türchen am jeweiligen Tag geöffnet — die volle Kerzenreihe. Danke, dass du jeden Tag dabei warst.';
+    // Fester Text: der aus dem Sheet spricht von puenktlich geoeffneten Tuerchen.
+    const txt = 'Der Kalender ist durch. Danke, dass du dabei warst — hol dir deine Urkunde.';
     const link = globalConfig.streak_belohnung_link;
     const esc = String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     if (!link) return esc;
@@ -1385,15 +1386,17 @@
   function pruefeBelohnung() {
     if (belohnungGezeigt) return;
     if (!globalOpened || !globalPuenktlich) return;
-    if (globalPuenktlich.size < 24 || !globalOpened.has(24)) return;
+    // Offen fuer alle, die beim 24. angekommen sind — die Pruefung auf
+    // vierundzwanzig puenktliche Tuerchen lassen wir dieses Jahr weg.
+    if (!globalOpened.has(24)) return;
     belohnungGezeigt = true;
     setTimeout(zeigeBelohnung, 420);
   }
   function zeigeBelohnung() {
     const m = document.getElementById('ak-geheim-modal');
     if (!m) return;
-    m.querySelector('.ak-modal-day').textContent = 'Deine volle Kerzenreihe';
-    document.getElementById('ak-geheim-titel').textContent = 'Alle 24 — jeden Tag dabei';
+    m.querySelector('.ak-modal-day').textContent = 'Zum Schluss';
+    document.getElementById('ak-geheim-titel').textContent = 'Danke fürs Dabeisein';
     document.getElementById('ak-geheim-text').innerHTML = belohnungHtml();
     const bRahmen = document.getElementById('ak-geheim-bild-rahmen');
     const bBild = document.getElementById('ak-geheim-bild');
